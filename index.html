@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="拾页是一款安静、轻盈、本地优先的个人笔记应用。"
+    />
+    <meta name="color-scheme" content="light" />
+    <title>拾页 · 把每个念头安放妥帖</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-logo" viewBox="0 0 24 24">
+        <path d="M6.3 4.4h8.9a2.9 2.9 0 0 1 2.9 2.9v11.2a1.2 1.2 0 0 1-1.8 1L12 17l-4.3 2.5a1.2 1.2 0 0 1-1.8-1V6.9a2.5 2.5 0 0 1 2.5-2.5Z" />
+        <path d="M9.2 8.8h5.5M9.2 12.2h3.8" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path d="m14.5 4 5.5 5.5-2.6 1.1-3.7 3.7-.5 4.2-1.2 1.2-4.1-4.1-4.4 4.4 4.4-4.4-4.1-4.1 1.2-1.2 4.2-.5 3.7-3.7L14.5 4Z" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9 7V4.8h6V7M7 7l.8 12.2h8.4L17 7M10 11v4.5M14 11v4.5" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3.5v11M8 10.8l4 4 4-4M5 19.5h14" />
+      </symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5M11 6l-6 6 6 6" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.2 4.2L19 7" />
+      </symbol>
+      <symbol id="icon-note" viewBox="0 0 24 24">
+        <path d="M6.5 3.5h8L19 8v12.5h-13V3.5ZM14 3.5V8h5M9 12h6M9 16h4" />
+      </symbol>
+      <symbol id="icon-restore" viewBox="0 0 24 24">
+        <path d="M5 8V4m0 0h4M5 4l3.2 3.2A7.5 7.5 0 1 1 4.8 13" />
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24">
+        <path d="M2.8 12s3.3-6 9.2-6 9.2 6 9.2 6-3.3 6-9.2 6-9.2-6-9.2-6Z" />
+        <circle cx="12" cy="12" r="2.5" />
+      </symbol>
+      <symbol id="icon-pen" viewBox="0 0 24 24">
+        <path d="m4 20 1.2-5L16.5 3.7a1.8 1.8 0 0 1 2.6 0l1.2 1.2a1.8 1.8 0 0 1 0 2.6L9 18.8 4 20ZM14.7 5.5l3.8 3.8" />
+      </symbol>
+      <symbol id="icon-tag" viewBox="0 0 24 24">
+        <path d="M3.5 11.5v-7h7l10 10-7 7-10-10Z" />
+        <circle cx="8" cy="8" r="1.3" />
+      </symbol>
+      <symbol id="icon-inbox" viewBox="0 0 24 24">
+        <path d="M4 5h16v14H4V5ZM4 14h4l1.5 2h5L16 14h4" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 6v5.3c0 4.3 2.8 7.9 7 9.7 4.2-1.8 7-5.4 7-9.7V6l-7-3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="M12 3c.5 5.1 3.9 8.5 9 9-5.1.5-8.5 3.9-9 9-.5-5.1-3.9-8.5-9-9 5.1-.5 8.5-3.9 9-9Z" />
+      </symbol>
+    </svg>
+
+    <div class="app" id="app" data-mobile-view="list">
+      <aside class="sidebar" aria-label="笔记列表侧栏">
+        <header class="sidebar-header">
+          <a class="brand" href="#" id="brand-home" aria-label="拾页首页">
+            <span class="brand-mark" aria-hidden="true">
+              <svg><use href="#icon-logo"></use></svg>
+            </span>
+            <span class="brand-copy">
+              <strong>拾页</strong>
+              <small>SHIYE NOTES</small>
+            </span>
+          </a>
+          <div class="header-actions">
+            <button class="new-note-button" id="new-note-button" type="button" title="新建笔记（Alt + N）">
+              <svg aria-hidden="true"><use href="#icon-plus"></use></svg>
+              <span>新建笔记</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="search-shell">
+          <label class="search-box" for="search-input">
+            <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="搜索标题、正文或标签…"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="120"
+            />
+            <kbd id="search-shortcut">Ctrl K</kbd>
+            <button
+              class="search-clear"
+              id="clear-search"
+              type="button"
+              aria-label="清空搜索"
+              title="清空搜索"
+              hidden
+            >
+              <svg aria-hidden="true"><use href="#icon-x"></use></svg>
+            </button>
+          </label>
+        </div>
+
+        <nav class="filter-tabs" aria-label="笔记分类">
+          <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">
+            <span>全部</span>
+            <span class="filter-count" id="count-all">0</span>
+          </button>
+          <button class="filter-tab" type="button" data-filter="favorites" aria-pressed="false">
+            <span>收藏</span>
+            <span class="filter-count" id="count-favorites">0</span>
+          </button>
+          <button class="filter-tab" type="button" data-filter="trash" aria-pressed="false">
+            <span>回收站</span>
+            <span class="filter-count" id="count-trash">0</span>
+          </button>
+        </nav>
+
+        <div class="list-heading">
+          <div>
+            <span class="eyebrow" id="list-eyebrow">我的笔记</span>
+            <h2 id="list-title">最近编辑</h2>
+          </div>
+          <div class="list-heading-actions">
+            <span class="list-count" id="list-count">0 篇</span>
+            <button class="text-button danger-text" id="empty-trash-button" type="button" hidden>
+              清空回收站
+            </button>
+          </div>
+        </div>
+
+        <div class="note-list" id="note-list" aria-label="笔记"></div>
+
+        <footer class="sidebar-footer">
+          <div class="privacy-note">
+            <svg aria-hidden="true"><use href="#icon-shield"></use></svg>
+            <span>笔记仅保存在此设备</span>
+          </div>
+          <div class="shortcut-hints" aria-label="快捷键提示">
+            <span><kbd>Alt</kbd><kbd>N</kbd> 新建</span>
+            <span><kbd>Ctrl</kbd><kbd>S</kbd> 保存</span>
+          </div>
+        </footer>
+      </aside>
+
+      <main class="editor-shell" aria-label="笔记内容">
+        <header class="editor-toolbar">
+          <div class="toolbar-context">
+            <button
+              class="icon-button mobile-back-button"
+              id="mobile-back-button"
+              type="button"
+              aria-label="返回笔记列表"
+              title="返回列表"
+            >
+              <svg aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
+            </button>
+            <div class="context-label">
+              <span class="context-dot" aria-hidden="true"></span>
+              <span id="context-label">正在编辑</span>
+            </div>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="save-state" id="save-state" role="status" aria-live="polite">
+              <span class="save-state-dot" aria-hidden="true"></span>
+              <span id="save-state-text">已保存</span>
+            </div>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <div class="toolbar-button-group" id="active-note-actions">
+              <button
+                class="icon-button toolbar-button"
+                id="favorite-button"
+                type="button"
+                aria-label="收藏笔记"
+                aria-pressed="false"
+                title="收藏"
+              >
+                <svg aria-hidden="true"><use href="#icon-star"></use></svg>
+              </button>
+              <button
+                class="icon-button toolbar-button"
+                id="pin-button"
+                type="button"
+                aria-label="置顶笔记"
+                aria-pressed="false"
+                title="置顶"
+              >
+                <svg aria-hidden="true"><use href="#icon-pin"></use></svg>
+              </button>
+              <button
+                class="icon-button toolbar-button"
+                id="export-button"
+                type="button"
+                aria-label="导出 Markdown"
+                title="导出 Markdown"
+              >
+                <svg aria-hidden="true"><use href="#icon-download"></use></svg>
+              </button>
+              <button
+                class="icon-button toolbar-button danger-button"
+                id="delete-button"
+                type="button"
+                aria-label="移到回收站"
+                title="移到回收站"
+              >
+                <svg aria-hidden="true"><use href="#icon-trash"></use></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="trash-banner" id="trash-banner" role="status" hidden>
+          <div class="trash-banner-copy">
+            <span class="trash-banner-icon" aria-hidden="true">
+              <svg><use href="#icon-trash"></use></svg>
+            </span>
+            <div>
+              <strong>这篇笔记在回收站中</strong>
+              <span>恢复后可以继续编辑，永久删除后无法找回。</span>
+            </div>
+          </div>
+          <div class="trash-banner-actions">
+            <button class="secondary-button" id="restore-button" type="button">
+              <svg aria-hidden="true"><use href="#icon-restore"></use></svg>
+              恢复笔记
+            </button>
+            <button class="danger-ghost-button" id="destroy-button" type="button">
+              <svg aria-hidden="true"><use href="#icon-trash"></use></svg>
+              永久删除
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-scroll" id="editor-scroll">
+          <article class="document" id="note-document">
+            <header class="document-header">
+              <input
+                class="title-input"
+                id="note-title"
+                type="text"
+                aria-label="笔记标题"
+                placeholder="无标题笔记"
+                maxlength="200"
+                autocomplete="off"
+                spellcheck="false"
+              />
+
+              <div class="document-meta-row">
+                <div class="document-meta">
+                  <span id="note-date"></span>
+                  <span class="meta-separator" aria-hidden="true">·</span>
+                  <span id="note-stats"></span>
+                </div>
+                <div class="view-switch" role="group" aria-label="编辑或预览">
+                  <button class="view-button is-active" id="edit-mode-button" type="button" aria-pressed="true">
+                    <svg aria-hidden="true"><use href="#icon-pen"></use></svg>
+                    编辑
+                  </button>
+                  <button class="view-button" id="preview-mode-button" type="button" aria-pressed="false">
+                    <svg aria-hidden="true"><use href="#icon-eye"></use></svg>
+                    预览
+                  </button>
+                </div>
+              </div>
+
+              <div class="tags-row" id="tags-row">
+                <svg class="tags-leading-icon" aria-hidden="true"><use href="#icon-tag"></use></svg>
+                <div class="tag-list" id="tag-list"></div>
+                <label class="tag-input-shell" for="tag-input">
+                  <input
+                    id="tag-input"
+                    type="text"
+                    aria-label="添加标签"
+                    placeholder="添加标签…"
+                    maxlength="16"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+            </header>
+
+            <div class="document-rule" aria-hidden="true">
+              <span></span>
+            </div>
+
+            <textarea
+              class="note-body"
+              id="note-body"
+              aria-label="笔记正文"
+              placeholder="从这里开始写下你的想法…"
+              maxlength="200000"
+              spellcheck="true"
+            ></textarea>
+            <div class="markdown-body" id="note-preview" hidden></div>
+          </article>
+        </div>
+
+        <section class="empty-state" id="empty-state" aria-live="polite" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <span class="empty-orbit"></span>
+            <span class="empty-sheet">
+              <svg><use href="#icon-note"></use></svg>
+            </span>
+            <svg class="empty-spark empty-spark-one"><use href="#icon-spark"></use></svg>
+            <svg class="empty-spark empty-spark-two"><use href="#icon-spark"></use></svg>
+          </div>
+          <span class="eyebrow" id="empty-eyebrow">留一点空白</span>
+          <h2 id="empty-title">还没有笔记</h2>
+          <p id="empty-description">把此刻的念头写下来，它会安静地等在这里。</p>
+          <button class="primary-button" id="empty-action-button" type="button">
+            <svg aria-hidden="true"><use href="#icon-plus"></use></svg>
+            <span id="empty-action-label">写下第一篇</span>
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span class="toast-mark" aria-hidden="true">
+        <svg><use href="#icon-check"></use></svg>
+      </span>
+      <span class="toast-message" id="toast-message"></span>
+      <button class="toast-action" id="toast-action" type="button" hidden></button>
+    </div>
+
+    <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+      <form method="dialog" class="confirm-card">
+        <span class="confirm-icon" aria-hidden="true">
+          <svg><use href="#icon-trash"></use></svg>
+        </span>
+        <span class="eyebrow">请确认操作</span>
+        <h2 id="confirm-title">永久删除这篇笔记？</h2>
+        <p id="confirm-message">删除后将无法恢复。</p>
+        <div class="confirm-actions">
+          <button class="secondary-button" id="confirm-cancel-button" type="submit" value="cancel">
+            再想想
+          </button>
+          <button class="danger-solid-button" id="confirm-ok-button" type="submit" value="confirm">
+            永久删除
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="note-store.js"></script>
+    <script src="markdown.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
